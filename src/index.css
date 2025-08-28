@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Tech Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Light Mode Colors */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    
+    /* Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    
+    /* Brand Colors - Tech Blue to Purple Gradient */
+    --primary: 252 83% 57%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 252 83% 45%;
+    
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 10% 3.9%;
+    
+    /* Accent - Electric Blue */
+    --accent: 194 93% 68%;
+    --accent-foreground: 240 10% 3.9%;
+    
+    /* Muted Colors */
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 5% 45.1%;
+    
+    /* Utility Colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 252 83% 57%;
+    
+    /* Design System */
+    --radius: 0.75rem;
+    
+    /* Light Mode Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(252 83% 57%) 0%, hsl(270 91% 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(240 4.8% 95.9%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(194 93% 68%) 0%, hsl(180 100% 70%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(252 83% 97%) 50%, hsl(270 91% 95%) 100%);
+    
+    /* Light Mode Shadows */
+    --shadow-elegant: 0 10px 40px -15px hsl(252 83% 57% / 0.3);
+    --shadow-glow: 0 0 50px hsl(252 83% 57% / 0.2);
+    --shadow-card: 0 4px 20px -2px hsl(240 10% 3.9% / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Dark Mode Colors */
+    --background: 240 10% 3.9%;
+    --foreground: 210 40% 98%;
+    
+    /* Surface Colors */
+    --card: 240 10% 8%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 240 10% 8%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Brand Colors - Tech Blue to Purple Gradient */
+    --primary: 252 83% 57%;
+    --primary-foreground: 210 40% 98%;
+    --primary-dark: 252 83% 45%;
+    
+    --secondary: 240 4.8% 15.9%;
+    --secondary-foreground: 210 40% 98%;
+    
+    /* Accent - Electric Blue */
+    --accent: 194 93% 68%;
+    --accent-foreground: 240 10% 3.9%;
+    
+    /* Muted Colors */
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    
+    /* Utility Colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 252 83% 57%;
+    
+    /* Dark Mode Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(252 83% 57%) 0%, hsl(270 91% 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(240 10% 8%) 0%, hsl(240 3.7% 15.9%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(194 93% 68%) 0%, hsl(180 100% 70%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(240 10% 3.9%) 0%, hsl(252 83% 10%) 50%, hsl(270 91% 15%) 100%);
+    
+    /* Dark Mode Shadows */
+    --shadow-elegant: 0 10px 40px -15px hsl(252 83% 57% / 0.4);
+    --shadow-glow: 0 0 50px hsl(252 83% 57% / 0.3);
+    --shadow-card: 0 4px 20px -2px hsl(240 10% 3.9% / 0.5);
+
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero Button Variants */
+  .btn-hero-primary {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg;
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .btn-hero-secondary {
+    @apply border border-primary text-primary px-8 py-4 rounded-lg font-semibold transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-105;
+    background: rgba(99, 102, 241, 0.1);
+    backdrop-filter: blur(10px);
+  }
+  
+  /* Card Effects */
+  .card-tech {
+    @apply bg-card border border-border rounded-xl p-6 transition-all duration-300 hover:scale-105;
+    background: var(--gradient-secondary);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .card-tech:hover {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  /* Glassmorphism Effect */
+  .glass {
+    backdrop-filter: blur(20px);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .light .glass {
+    background: rgba(99, 102, 241, 0.05);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+  }
+  
+  .dark .glass {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent; /* fallback for older browsers */
+  }
+  
+  /* Section Padding */
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  /* Animation Classes */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+  
+  /* Stagger Animations */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
