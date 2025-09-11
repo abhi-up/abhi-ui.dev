@@ -53,9 +53,9 @@ const Experience = () => {
   const education = [
     {
       degree: "Bachelor of Science in Computer Science",
-      school: "University of Technology",
-      period: "2018 - 2022",
-      achievements: ["Magna Cum Laude", "Dean's List (6 semesters)", "Computer Science Society President"]
+      school: "Dr. A.P.J Abdul Kalam Technical University (AKTU)",
+      period: "2020 - 2024",
+      achievements: ["Graduated with First Division",  "Completed industry-level projects"]
     }
   ];
 
